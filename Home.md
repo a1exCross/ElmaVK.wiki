@@ -8,18 +8,18 @@ go get github.com/a1exCross/ElmaVK
 ```go
 import "github.com/a1exCross/ElmaVK/oauth"
 func main(){
-                auth = oauth.AuthCodeFlow(oauth.AuthParams{
-	   		Client_ID:    1234567,                                      // идентификатор приложения ВК
-	   		Display:      oauth.Page,                                   // формат отображения страницы при авторизации
-	   		Group_IDs:    []int{203374987},                             // идентификаторы групп
-	   		Scope:        []oauth.Scope{oauth.Messages, oauth.Manage},  // разрешение прав при авторизации
-	   		Redirect_URI: "https://1c6a-178-44-109-249.ngrok.io/token", // на данный адрес будет отправлен код доступа, необходимый для получения токена авторизации
-	   		ClientSecret: "MlGb6nLlbUqV0K3xau4Q",// защищенный ключ приложения ВК
-	   	}) 
+        auth = oauth.AuthCodeFlow(oauth.AuthParams{
+	   	Client_ID:    1234567,                                      // идентификатор приложения ВК
+	   	Display:      oauth.Page,                                   // формат отображения страницы при авторизации
+	   	Group_IDs:    []int{203374987},                             // идентификаторы групп
+	   	Scope:        []oauth.Scope{oauth.Messages, oauth.Manage},  // разрешение прав при авторизации
+	   	Redirect_URI: "https://1c6a-178-44-109-249.ngrok.io/token", // на данный адрес будет отправлен код доступа, необходимый для получения токена авторизации
+	   	ClientSecret: "MlGb6nLlbUqV0K3xau4Q",// защищенный ключ приложения ВК
+	}) 
 
 //необходимо перенаправить пользователя по адресу в переменной auth.URL для авторизации
 
-	        group_tokens, _ := auth.GetToken(r.URL) //r.URL - URL, с кодом доступа, полученный после авторизации
+	group_tokens, _ := auth.GetToken(r.URL) //r.URL - URL, с кодом доступа, полученный после авторизации
 }
 ```
 
