@@ -38,7 +38,7 @@ url, err := oauth.ImplictFlow(oauth.AuthParams{
 	fmt.Println(url) //сформированный URL для авторизациии
 ```
 
-### [Отправка сообщений](//https://dev.vk.com/method/messages.send)
+### [Отправка сообщений](https://dev.vk.com/method/messages.send)
 
 ``` go
 import "github.com/a1exCross/ElmaVK/api"
