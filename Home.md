@@ -65,3 +65,37 @@ func main(){
 }
 ```
 #### Для отправки медиафайлов используется функция GetAttachments
+
+``` go
+import "github.com/a1exCross/ElmaVK/api"
+
+func main(){
+        var vk = api.Session("TOKEN")
+        
+
+	at, err := vk.GetAttachments(api.GetAttachmentsParams{
+		FilePaths: []string{"path-to-file"},
+		PeerID: 106988557, // идентификатор получателя
+		OriginalPhoto: true, //загрузка фото без потери качества в виде документа
+		OriginalVideo: true, //загрузка видео без потери качества в виде документа (для отправки видео требуется токен пользователя)
+	})
+
+	if err != nil {
+		log.Println(err)
+	}
+
+        ids_response, id_response, err := vk.MessagesSend(api.MessagesSendParams{
+		//UserID: 1234567, // идентификатор пользователя
+		UserIDs:  []int{1234567}, // идентификаторы пользователей
+		Message:  "message",
+		RandomID: 0,
+                Attachment: at, // отправка медиафайлов
+        })
+
+        if ids_response.Response != nil {
+        	log.Println("IDs Response:", ids_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+        } else if id_response.Response != 0 {
+        	log.Println("ID Response:", id_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+        }
+}
+```
