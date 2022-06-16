@@ -72,7 +72,6 @@ import "github.com/a1exCross/ElmaVK/api"
 func main(){
         var vk = api.Session("TOKEN")
         
-
 	at, err := vk.GetAttachments(api.GetAttachmentsParams{
 		FilePaths: []string{"path-to-file"},
 		PeerID: 106988557, // идентификатор получателя
@@ -99,6 +98,23 @@ func main(){
         }
 }
 ```
-### [Удаление сообщения](//https://dev.vk.com/method/messages.delete)
+### [Удаление сообщения](https://dev.vk.com/method/messages.delete)
 ```go
+import "github.com/a1exCross/ElmaVK/api"
+
+func main(){
+        var vk = api.Session("TOKEN")
+
+        res_del, err := vk.MessagesDelete(api.MessagesDeleteParams{
+		//MessageIDs: []int{id.Response[0].ConversationMessageID},
+		//GroupID:      gr.Response[0].ID,
+		DeleteForAll: false,
+		PeerID:       id.Response[0].PeerID,
+		//Cmids: ,
+	})
+
+	if err != nil {
+		log.Println(err)
+	}
+}
 ```
