@@ -60,7 +60,7 @@ func main(){
         if ids_response.Response != nil {
         	log.Println("IDs Response:", ids_response.Response) //возвращается при передаче нескольких идентификаторов получателей
         } else if id_response.Response != 0 {
-        	log.Println("ID Response:", id_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+        	log.Println("ID Response:", id_response.Response) //возвращается при передаче одного идентификатора получателя
         }
 }
 ```
@@ -95,7 +95,10 @@ func main(){
         if ids_response.Response != nil {
         	log.Println("IDs Response:", ids_response.Response) //возвращается при передаче нескольких идентификаторов получателей
         } else if id_response.Response != 0 {
-        	log.Println("ID Response:", id_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+        	log.Println("ID Response:", id_response.Response) //возвращается при передаче одного идентификатора получателя
         }
 }
+```
+### [Удаление сообщения](//https://dev.vk.com/method/messages.delete)
+```go
 ```
