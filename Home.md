@@ -22,4 +22,16 @@ auth = oauth.AuthCodeFlow(oauth.AuthParams{
 	group_tokens, _ := auth.GetToken(r.URL) //r.URL - URL, с кодом доступа, полученный после авторизации
 ```
 
-### Получение информации о текущей группе
+### Авторизация методом [ImplictFlow](https://dev.vk.com/api/access-token/implicit-flow-user)
+
+```go
+url, err := oauth.ImplictFlow(oauth.AuthParams{
+		Client_ID: 8117272,//идентификатор приложения ВК
+		Display:   oauth.Page, // формат отображения страницы при авторизации
+		Scope:     []oauth.Scope{oauth.Video},// разрешение прав при авторизации
+	})
+	if err != nil {
+		log.Println(err)
+	}
+	fmt.Println(url) //сформированный URL для авторизациии
+```
