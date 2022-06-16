@@ -1,1 +1,5 @@
-Welcome to the ElmaVK wiki!
+## Установка
+
+```bash
+go get github.com/a1exCross/ElmaVK
+```
