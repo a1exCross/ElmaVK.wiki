@@ -7,8 +7,8 @@ go get github.com/a1exCross/ElmaVK
 
 ```go
 import "github.com/a1exCross/ElmaVK/oauth"
-
-auth = oauth.AuthCodeFlow(oauth.AuthParams{
+func main(){
+                auth = oauth.AuthCodeFlow(oauth.AuthParams{
 	   		Client_ID:    1234567,                                      // идентификатор приложения ВК
 	   		Display:      oauth.Page,                                   // формат отображения страницы при авторизации
 	   		Group_IDs:    []int{203374987},                             // идентификаторы групп
@@ -19,7 +19,8 @@ auth = oauth.AuthCodeFlow(oauth.AuthParams{
 
 //необходимо перенаправить пользователя по адресу в переменной auth.URL для авторизации
 
-	group_tokens, _ := auth.GetToken(r.URL) //r.URL - URL, с кодом доступа, полученный после авторизации
+	        group_tokens, _ := auth.GetToken(r.URL) //r.URL - URL, с кодом доступа, полученный после авторизации
+}
 ```
 
 ### Авторизация методом [ImplictFlow](https://dev.vk.com/api/access-token/implicit-flow-user)
@@ -27,15 +28,18 @@ auth = oauth.AuthCodeFlow(oauth.AuthParams{
 ```go
 import "github.com/a1exCross/ElmaVK/oauth"
 
-url, err := oauth.ImplictFlow(oauth.AuthParams{
+func main(){
+        url, err := oauth.ImplictFlow(oauth.AuthParams{
 		Client_ID: 12344567,//идентификатор приложения ВК
 		Display:   oauth.Page, // формат отображения страницы при авторизации
 		Scope:     []oauth.Scope{oauth.Video},// разрешение прав при авторизации
 	})
+
 	if err != nil {
 		log.Println(err)
 	}
 	fmt.Println(url) //сформированный URL для авторизациии
+}
 ```
 
 ### [Отправка сообщений](https://dev.vk.com/method/messages.send)
@@ -43,18 +47,20 @@ url, err := oauth.ImplictFlow(oauth.AuthParams{
 ``` go
 import "github.com/a1exCross/ElmaVK/api"
 
-var vk = api.Session("TOKEN")
+func main(){
+        var vk = api.Session("TOKEN")
 
-ids_response, id_response, err := vk.MessagesSend(api.MessagesSendParams{
+        ids_response, id_response, err := vk.MessagesSend(api.MessagesSendParams{
 		//UserID: 1234567, // идентификатор пользователя
 		UserIDs:  []int{1234567}, // идентификаторы пользователей
 		Message:  "message",
 		RandomID: 0,
-})
+        })
 
-if ids_response.Response != nil {
-	log.Println("IDs Response:", ids_response.Response) //возвращается при передаче нескольких идентификаторов получателей
-} else if id_response.Response != 0 {
-	log.Println("ID Response:", id_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+        if ids_response.Response != nil {
+        	log.Println("IDs Response:", ids_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+        } else if id_response.Response != 0 {
+        	log.Println("ID Response:", id_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+        }
 }
 ```
