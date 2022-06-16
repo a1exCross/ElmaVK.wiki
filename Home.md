@@ -9,7 +9,7 @@ go get github.com/a1exCross/ElmaVK
 import "github.com/a1exCross/ElmaVK/oauth"
 
 auth = oauth.AuthCodeFlow(oauth.AuthParams{
-	   		Client_ID:    8117275,                                      // идентификатор приложения ВК
+	   		Client_ID:    1234567,                                      // идентификатор приложения ВК
 	   		Display:      oauth.Page,                                   // формат отображения страницы при авторизации
 	   		Group_IDs:    []int{203374987},                             // идентификаторы групп
 	   		Scope:        []oauth.Scope{oauth.Messages, oauth.Manage},  // разрешение прав при авторизации
@@ -26,8 +26,9 @@ auth = oauth.AuthCodeFlow(oauth.AuthParams{
 
 ```go
 import "github.com/a1exCross/ElmaVK/oauth"
+
 url, err := oauth.ImplictFlow(oauth.AuthParams{
-		Client_ID: 8117272,//идентификатор приложения ВК
+		Client_ID: 12344567,//идентификатор приложения ВК
 		Display:   oauth.Page, // формат отображения страницы при авторизации
 		Scope:     []oauth.Scope{oauth.Video},// разрешение прав при авторизации
 	})
@@ -35,4 +36,25 @@ url, err := oauth.ImplictFlow(oauth.AuthParams{
 		log.Println(err)
 	}
 	fmt.Println(url) //сформированный URL для авторизациии
+```
+
+### [Отправка сообщений](//https://dev.vk.com/method/messages.send)
+
+``` go
+import "github.com/a1exCross/ElmaVK/api"
+
+var vk = api.Session("TOKEN")
+
+ids_response, id_response, err := vk.MessagesSend(api.MessagesSendParams{
+		//UserID: 1234567, // идентификатор пользователя
+		UserIDs:  []int{1234567}, // идентификаторы пользователей
+		Message:  "message",
+		RandomID: 0,
+})
+
+if ids_response.Response != nil {
+	log.Println("IDs Response:", ids_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+} else if id_response.Response != 0 {
+	log.Println("ID Response:", id_response.Response) //возвращается при передаче нескольких идентификаторов получателей
+}
 ```
