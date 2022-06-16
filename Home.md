@@ -25,6 +25,7 @@ auth = oauth.AuthCodeFlow(oauth.AuthParams{
 ### Авторизация методом [ImplictFlow](https://dev.vk.com/api/access-token/implicit-flow-user)
 
 ```go
+import "github.com/a1exCross/ElmaVK/oauth"
 url, err := oauth.ImplictFlow(oauth.AuthParams{
 		Client_ID: 8117272,//идентификатор приложения ВК
 		Display:   oauth.Page, // формат отображения страницы при авторизации
