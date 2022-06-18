@@ -1,4 +1,4 @@
-### Автоматическая настрока Callback API
+### Автоматическая настройка Callback API
 ```go
 import (
         "github.com/a1exCross/ElmaVK/api"
