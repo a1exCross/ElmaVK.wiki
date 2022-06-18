@@ -1,8 +1,8 @@
 ### Автоматическая настрока Callback API
 ```go
 import (
-         "github.com/a1exCross/ElmaVK/api"
-         "github.com/a1exCross/ElmaVK/callback"
+        "github.com/a1exCross/ElmaVK/api"
+        "github.com/a1exCross/ElmaVK/callback"
 )
 
 func main(){
@@ -40,8 +40,8 @@ func main(){
 ### [Получение кода для потверждения сервера](https://dev.vk.com/method/groups.getCallbackConfirmationCode)
 ```go
 import (
-         "github.com/a1exCross/ElmaVK/api"
-         "github.com/a1exCross/ElmaVK/callback"
+        "github.com/a1exCross/ElmaVK/api"
+        "github.com/a1exCross/ElmaVK/callback"
 )
 
 func main(){
@@ -59,8 +59,8 @@ func main(){
 ### [Получение списка подключенных серверов к Callback API](https://dev.vk.com/method/groups.getCallbackServers)
 ```go
 import (
-         "github.com/a1exCross/ElmaVK/api"
-         "github.com/a1exCross/ElmaVK/callback"
+        "github.com/a1exCross/ElmaVK/api"
+        "github.com/a1exCross/ElmaVK/callback"
 )
 
 func main(){
@@ -73,8 +73,8 @@ func main(){
 ### [Добавление информации о новом сервере в настройки Callback API](https://dev.vk.com/method/groups.addCallbackServer)
 ```go
 import (
-         "github.com/a1exCross/ElmaVK/api"
-         "github.com/a1exCross/ElmaVK/callback"
+        "github.com/a1exCross/ElmaVK/api"
+        "github.com/a1exCross/ElmaVK/callback"
 )
 
 func main(){
@@ -88,5 +88,61 @@ func main(){
 	u, _:= clbck.BuildRequestAddCallbackServer() //создание запроса дл
 
         res, _:= clbck.Vk.AddCallbackServer(u) //вернет id сервера
+}
+```
+
+### [Добавление информации о новом сервере в настройки Callback API](https://dev.vk.com/method/groups.addCallbackServer)
+```go
+import (
+        "github.com/a1exCross/ElmaVK/api"
+        "github.com/a1exCross/ElmaVK/callback"
+)
+
+func main(){
+        var vk = api.Session("TOKEN")
+
+        clbck := callback.New(vk)
+
+	clbck.Title = "GroupTitle"                                  //название группы
+	clbck.URL = "https://1c6a-178-44-109-249.ngrok.io/callback" //адрес, на который будут приходить уведомления
+
+	u, _:= clbck.BuildRequestAddCallbackServer() //создание запроса дл
+
+        res, _:= clbck.Vk.AddCallbackServer(u) //вернет id сервера
+}
+```
+
+### [Удаление информации о сервере из настройки Callback API](https://dev.vk.com/method/groups.deleteCallbackServer)
+```go
+import (
+        "github.com/a1exCross/ElmaVK/api"
+        "github.com/a1exCross/ElmaVK/callback"
+)
+
+func main(){
+        var vk = api.Session("TOKEN")
+
+	res, _ := Vk.DeleteCallbackServer(CreatorID, ID) // идентификатор сообщества и идентиифкатор сервера соответственно
+}
+```
+
+### [Добавление информации о новом сервере в настройки Callback API](https://dev.vk.com/method/groups.addCallbackServer)
+```go
+import (
+        "github.com/a1exCross/ElmaVK/api"
+        "github.com/a1exCross/ElmaVK/callback"
+)
+
+func main(){
+        var vk = api.Session("TOKEN")
+
+	res, _ = vk.SetCallbackSettings(api.CallbackSettings{
+		GroupID: 12345, 
+		ServerID: 678, 
+		CallbackEventSettings: api.CallbackEventSettings{ //настройки событий сообщества 
+			MessageNew: true, // получать оповещения при поступлении нового сообщения
+			MessageEdit: true, // получать оповещения при редактировании сообщения
+		},
+	})
 }
 ```
